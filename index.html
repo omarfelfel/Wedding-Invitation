@@ -503,11 +503,13 @@ footer .eyebrow{margin-top:8px;color:var(--gold-t)}
         body: JSON.stringify({ name: name, message: message,
           _subject: 'A message for Omar & Esraa from ' + name, _template: 'box', _captcha: 'false' })
       });
-      if (!res.ok) throw new Error('failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'not delivered');
       status.textContent = 'Thank you, ' + name + '! Your message was sent with love.';
       form.reset();
     } catch (e) {
-      status.textContent = 'Your message could not be sent right now. Please try again in a moment.';
+      console.warn('Message not delivered:', e && e.message);
+      status.textContent = 'Sorry, your message could not be sent right now. Please try again later.';
     } finally {
       btn.disabled = false;
     }
