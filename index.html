@@ -330,7 +330,6 @@ footer .eyebrow{margin-top:8px;color:var(--gold-t)}
 
 <section class="sec" id="rsvp">
   <div class="wrap rv">
-    <p class="eyebrow">RSVP</p>
     <h2 class="script">Leave Us a Message</h2>
     <form class="rsvp" id="rsvpForm" novalidate>
       <label class="f" for="rName">Your Name
@@ -363,15 +362,15 @@ footer .eyebrow{margin-top:8px;color:var(--gold-t)}
   // ------------------------------------------------------------------
   // Details to fill in. Leave a value empty ('') to hide that part.
   const DETAILS = {
-    time: '',            // e.g. '7:30'
+    time: '8:00',
     timeSuffix: 'PM',
-    timeNote: 'Doors open',
+    timeNote: 'The celebration begins',
     dressCode: '',       // e.g. 'A formal evening calls for elegant gowns and tailored suits.'
     arrival: '',         // e.g. 'Doors open at 7:30 PM. Please be seated by 7:45 PM.'
     rsvpEmail: 'omarfelfel58@gmail.com'
   };
-  // Countdown target: 20 May 2027, 00:00 Cairo time (UTC+3 in May)
-  const TARGET = Date.UTC(2027, 4, 19, 21, 0, 0);
+  // Countdown target: 20 May 2027, 8:00 PM Cairo time (UTC+3 in May = 17:00 UTC)
+  const TARGET = Date.UTC(2027, 4, 20, 17, 0, 0);
   // ------------------------------------------------------------------
 
   const $ = (id) => document.getElementById(id);
