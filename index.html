@@ -107,6 +107,12 @@ body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.6 'Cormorant 
 .cal td{font-size:17px;color:var(--ink);height:34px;position:relative;font-variant-numeric:lining-nums}
 .day-on svg{position:absolute;left:50%;top:50%;width:38px;height:36px;transform:translate(-50%,-47%);fill:none;stroke:var(--gold);stroke-width:1.6}
 .day-on span{position:relative;color:var(--wine);font-weight:600}
+.day-on path{stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;stroke-linejoin:round}
+.day-on.draw path{animation:drawHeart 2.2s cubic-bezier(.45,.05,.35,1) .3s forwards}
+@keyframes drawHeart{to{stroke-dashoffset:0}}
+.day-on.draw span{animation:dayGlow 2.2s ease .3s both}
+@keyframes dayGlow{0%{color:var(--ink);font-weight:400}70%,100%{color:var(--wine);font-weight:600}}
+@media(prefers-reduced-motion:reduce){.day-on path{stroke-dashoffset:0}}
 .std-foot{font:600 11px/1.6 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin:0}
 
 /* ---------- schedule / venue / guidelines ---------- */
@@ -286,7 +292,7 @@ footer .eyebrow{margin-top:8px;color:var(--gold-t)}
     <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6 H48 M72 6 H118" stroke="#c7a15a" stroke-width=".8"/><path d="M60 1 L65 6 L60 11 L55 6Z" fill="#c7a15a"/><circle cx="51" cy="6" r="1.4" fill="#c7a15a"/><circle cx="69" cy="6" r="1.4" fill="#c7a15a"/></svg>
     <div class="std-month"><p class="script">May</p><span>2027</span></div>
     <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6 H48 M72 6 H118" stroke="#c7a15a" stroke-width=".8"/><path d="M60 1 L65 6 L60 11 L55 6Z" fill="#c7a15a"/><circle cx="51" cy="6" r="1.4" fill="#c7a15a"/><circle cx="69" cy="6" r="1.4" fill="#c7a15a"/></svg>
-    <table class="cal" aria-label="May 2027, the 20th is marked"><thead><tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr><tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><td>16</td><td>17</td><td>18</td><td>19</td><td class="day-on"><svg viewBox="0 0 40 38" aria-hidden="true"><path d="M20 35 C8 26 2 19 2 11.5 C2 6 6 2 11 2 C15 2 18 4.5 20 8 C22 4.5 25 2 29 2 C34 2 38 6 38 11.5 C38 19 32 26 20 35Z"/></svg><span>20</span></td><td>21</td><td>22</td></tr><tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr><tr><td>30</td><td>31</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+    <table class="cal" aria-label="May 2027, the 20th is marked"><thead><tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr><tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr><tr><td>16</td><td>17</td><td>18</td><td>19</td><td class="day-on"><svg viewBox="0 0 40 38" aria-hidden="true"><path pathLength="100" d="M20 35 C8 26 2 19 2 11.5 C2 6 6 2 11 2 C15 2 18 4.5 20 8 C22 4.5 25 2 29 2 C34 2 38 6 38 11.5 C38 19 32 26 20 35Z"/></svg><span>20</span></td><td>21</td><td>22</td></tr><tr><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td></tr><tr><td>30</td><td>31</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
     <svg class="orn" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6 H48 M72 6 H118" stroke="#c7a15a" stroke-width=".8"/><path d="M60 1 L65 6 L60 11 L55 6Z" fill="#c7a15a"/><circle cx="51" cy="6" r="1.4" fill="#c7a15a"/><circle cx="69" cy="6" r="1.4" fill="#c7a15a"/></svg>
     <p class="std-foot">We can't wait to<br>celebrate with you</p>
   </div>
@@ -457,6 +463,17 @@ footer .eyebrow{margin-top:8px;color:var(--gold-t)}
   };
   tick();
   timer = setInterval(tick, 1000);
+
+  // Draw the heart around the 20th when it comes into view
+  const heart = document.querySelector('.day-on');
+  if (heart && 'IntersectionObserver' in window) {
+    const ho = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting && document.body.classList.contains('revealed')) { heart.classList.add('draw'); ho.disconnect(); }
+    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+    ho.observe(heart);
+  } else if (heart) {
+    heart.classList.add('draw');
+  }
 
   // Reveal on scroll
   const els = document.querySelectorAll('.rv');
